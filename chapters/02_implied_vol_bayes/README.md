@@ -34,6 +34,33 @@ BS式で再現する σ のこと。BS式の逆関数は閉じた形で書けな
   気配値が複数あれば、そのばらつきから noise が決まる（04 の演習1）
 - SVI（AutoNormal）は NUTS より速いが、パラメータの不確実性を小さく見積もる（05）
 
+## 図
+スクリプトを実行すると更新される（リポジトリのルートで実行し、`figures/` に保存）。
+
+**01_iv_point_estimate.py: トレースプロット**
+
+![02-01_trace](../../figures/02-01_trace.png)
+
+**01_iv_point_estimate.py: IV の事後分布**
+
+![02-01_posterior](../../figures/02-01_posterior.png)
+
+**03_iv_noise_model.py: 事前予測・事後予測チェック**
+
+![02-03_predictive_checks](../../figures/02-03_predictive_checks.png)
+
+**03_iv_noise_model.py: σ と noise の同時事後分布**
+
+![02-03_joint_posterior](../../figures/02-03_joint_posterior.png)
+
+**04_smile_hierarchical.py: 推定したスマイル**
+
+![02-04_smile](../../figures/02-04_smile.png)
+
+**05_nuts_vs_svi.py: ELBO の推移と、行使価格ごとの不確実性**
+
+![02-05_nuts_vs_svi](../../figures/02-05_nuts_vs_svi.png)
+
 ## 実行方法
 リポジトリのルートで実行する。図は `figures/` に保存される。
 

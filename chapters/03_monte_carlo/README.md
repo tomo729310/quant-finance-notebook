@@ -33,6 +33,25 @@ $$
 - ただしガンマは 0 になってしまう。ペイオフを滑らかにすると求まるが、偏りと分散のトレードオフがある
 - 差分でグリークスを求めるときは、共通乱数（同じ鍵）を使わないと誤差が爆発する
 
+## 図
+スクリプトを実行すると更新される（リポジトリのルートで実行し、`figures/` に保存）。
+
+**01_gbm_paths.py: 価格パスと満期の分布**
+
+![03-01_gbm_paths](../../figures/03-01_gbm_paths.png)
+
+**02_european_variance_reduction.py: 誤差の収束**
+
+![03-02_convergence](../../figures/03-02_convergence.png)
+
+**03_pathwise_greeks.py: ペイオフを滑らかにしたガンマ**
+
+![03-03_smoothed_gamma](../../figures/03-03_smoothed_gamma.png)
+
+**04_asian_option.py: 算術平均と幾何平均のペイオフ**
+
+![03-04_asian_control_variate](../../figures/03-04_asian_control_variate.png)
+
 ## 実行方法
 リポジトリのルートで実行する。図は `figures/` に保存される。
 

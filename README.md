@@ -18,10 +18,11 @@ JAX と NumPyro で実装しながら学んでいくための個人ノートブ�
 │   ├── vol/        # インプライド・ボラティリティ（ニュートン法）とスマイル
 │   ├── bayes/      # NumPyro のモデル
 │   ├── mc/         # モンテカルロ法（価格パス・分散を減らす手法）
+│   ├── rates/      # イールドカーブ（Nelson–Siegel）と債券
 │   └── utils/      # 時間測定・図の保存などのヘルパー
 ├── chapters/       # 学習ノート（章ごとのスクリプトと解説）
 ├── tests/          # 解析解や scipy との答え合わせ
-└── figures/        # スクリプトが出力する図（Git では管理しない）
+└── figures/        # スクリプトが出力する図（各章の README から参照）
 ```
 
 | 章 | 内容 | 状態 |
@@ -29,7 +30,7 @@ JAX と NumPyro で実装しながら学んでいくための個人ノートブ�
 | [`01_black_scholes_autodiff/`](chapters/01_black_scholes_autodiff/) | BS式と、自動微分によるグリークス。`grad`・`vmap`・`jit` の基本 | あり |
 | [`02_implied_vol_bayes/`](chapters/02_implied_vol_bayes/) | インプライド・ボラティリティ。ニュートン法から、スマイルの階層ベイズモデル、NUTS と SVI の比較まで | あり |
 | [`03_monte_carlo/`](chapters/03_monte_carlo/) | モンテカルロ法。`lax.scan` による価格パス、分散を減らす手法、自動微分によるグリークス、アジアン | あり |
-| `04_yield_curve/` | イールドカーブのフィッティング（Nelson–Siegel） | 予定 |
+| [`04_yield_curve/`](chapters/04_yield_curve/) | イールドカーブ（Nelson–Siegel）。当てはめ、債券のデュレーション、債券価格からのベイズ推定 | あり |
 | `05_heston/` | Heston モデルとキャリブレーション | 予定 |
 
 章のスクリプトは `# %%` でセルに区切ってあり、VS Code などではセルごとに実行できる。

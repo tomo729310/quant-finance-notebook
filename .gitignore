@@ -13,6 +13,3 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
-
-# スクリプトが出力する図（再生成できるため管理しない）
-figures/
