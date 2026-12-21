@@ -50,3 +50,20 @@ def test_smile_model_recovers_sigma_per_strike():
     sigma_mean = mcmc.get_samples()["sigma"].mean(axis=0)
     # 各行使価格の σ が真値から 1%ポイント以内
     assert float(jnp.max(jnp.abs(sigma_mean - true_sigma))) < 0.01
+
+
+def test_ns_bond_model_recovers_curve():
+    from qfn.bayes import ns_bond_model
+    from qfn.rates import NSParams, make_bond_quotes, ns_yield
+
+    true = NSParams(0.04, -0.02, 0.015, 0.6)
+    maturities = jnp.array([1, 2, 3, 5, 7, 10, 15, 20], dtype=float)
+    coupons = jnp.full(maturities.shape, 0.03)
+    quotes, _, sched = make_bond_quotes(jax.random.PRNGKey(6), coupons, maturities, true, 0.05)
+    tau_grid = jnp.array([2.0, 5.0, 10.0])
+
+    mcmc = MCMC(NUTS(ns_bond_model), num_warmup=300, num_samples=300, progress_bar=False)
+    mcmc.run(jax.random.PRNGKey(7), sched, market_price=quotes, tau_grid=tau_grid)
+    curve = mcmc.get_samples()["curve"].mean(axis=0)
+    # 観測のある満期では、ゼロ金利を 5bp 以内で再現する
+    assert float(jnp.max(jnp.abs(curve - ns_yield(tau_grid, *true)))) < 5e-4
