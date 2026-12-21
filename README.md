@@ -17,6 +17,7 @@ JAX と NumPyro で実装しながら学んでいくための個人ノートブ�
 │   ├── pricing/    # 価格とグリークス（ブラック・ショールズなど）
 │   ├── vol/        # インプライド・ボラティリティ（ニュートン法）とスマイル
 │   ├── bayes/      # NumPyro のモデル
+│   ├── mc/         # モンテカルロ法（価格パス・分散を減らす手法）
 │   └── utils/      # 時間測定・図の保存などのヘルパー
 ├── chapters/       # 学習ノート（章ごとのスクリプトと解説）
 ├── tests/          # 解析解や scipy との答え合わせ
@@ -27,7 +28,7 @@ JAX と NumPyro で実装しながら学んでいくための個人ノートブ�
 |---|---|---|
 | [`01_black_scholes_autodiff/`](chapters/01_black_scholes_autodiff/) | BS式と、自動微分によるグリークス。`grad`・`vmap`・`jit` の基本 | あり |
 | [`02_implied_vol_bayes/`](chapters/02_implied_vol_bayes/) | インプライド・ボラティリティ。ニュートン法から、スマイルの階層ベイズモデル、NUTS と SVI の比較まで | あり |
-| `03_monte_carlo/` | モンテカルロ法によるオプション価格推定 | 予定 |
+| [`03_monte_carlo/`](chapters/03_monte_carlo/) | モンテカルロ法。`lax.scan` による価格パス、分散を減らす手法、自動微分によるグリークス、アジアン | あり |
 | `04_yield_curve/` | イールドカーブのフィッティング（Nelson–Siegel） | 予定 |
 | `05_heston/` | Heston モデルとキャリブレーション | 予定 |
 

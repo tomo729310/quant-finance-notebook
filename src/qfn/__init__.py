@@ -6,7 +6,8 @@
 - pricing: 価格とグリークス
 - vol    : インプライド・ボラティリティとスマイル
 - bayes  : NumPyro のモデル
+- mc     : モンテカルロ法（価格パスの生成・分散を減らす手法）
 - utils  : 時間測定・図の保存
 """
 
-__all__ = ["bayes", "pricing", "utils", "vol"]
+__all__ = ["bayes", "mc", "pricing", "utils", "vol"]

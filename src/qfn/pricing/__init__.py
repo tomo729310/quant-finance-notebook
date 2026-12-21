@@ -1,3 +1,4 @@
+from qfn.pricing.asian import geometric_asian_call
 from qfn.pricing.black_scholes import (
     bs_call,
     bs_call_delta,
@@ -20,4 +21,5 @@ __all__ = [
     "bs_put",
     "bs_put_delta",
     "bs_vega",
+    "geometric_asian_call",
 ]
