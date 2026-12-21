@@ -17,7 +17,8 @@ def save_and_show(fig, name: str, figures_dir: Path | str = FIGURES_DIR) -> Path
     out_dir = Path(figures_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{name}.png"
-    fig.savefig(path, dpi=150, bbox_inches="tight")
+    # メタデータ（matplotlib のバージョンなど）を書き込まず、再実行しても同じファイルになるようにする
+    fig.savefig(path, dpi=150, bbox_inches="tight", metadata={"Software": None})
     print(f"図を保存しました: {path}")
 
     if matplotlib.get_backend().lower() != "agg":

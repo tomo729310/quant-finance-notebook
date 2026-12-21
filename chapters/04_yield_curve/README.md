@@ -38,6 +38,29 @@ $$
 - 外挿（債券のない長期側）の帯が狭いのは、NS の式の形がそうさせているだけで、
   データからわかったことではない
 
+## 図
+スクリプトを実行すると更新される（リポジトリのルートで実行し、`figures/` に保存）。
+
+**01_nelson_siegel_shapes.py: ファクターの負荷と曲線の形**
+
+![04-01_loadings_and_shapes](../../figures/04-01_loadings_and_shapes.png)
+
+**01_nelson_siegel_shapes.py: ゼロ金利・フォワードレート・割引係数**
+
+![04-01_forward_and_discount](../../figures/04-01_forward_and_discount.png)
+
+**02_fit_least_squares.py: λ のプロファイルと当てはめた曲線**
+
+![04-02_fit](../../figures/04-02_fit.png)
+
+**03_bond_duration.py: 近似の精度とファクター感応度**
+
+![04-03_duration_factors](../../figures/04-03_duration_factors.png)
+
+**04_bayesian_curve.py: 事後分布の誤差と帯（bp）**
+
+![04-04_bayesian_curve](../../figures/04-04_bayesian_curve.png)
+
 ## 実行方法
 リポジトリのルートで実行する。図は `figures/` に保存される。
 

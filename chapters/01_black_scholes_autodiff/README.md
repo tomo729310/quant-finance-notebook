@@ -19,6 +19,13 @@ $$
 | `02_jax_vs_numpy.py` | 素の Python / NumPy / JAX の速度を正しい方法で比較する | `jit`、`vmap`、`block_until_ready` |
 | `03_vol_scan.py` | σ を変えたときの価格とベガをグラフにする | `vmap` の `in_axes` |
 
+## 図
+スクリプトを実行すると更新される（リポジトリのルートで実行し、`figures/` に保存）。
+
+**03_vol_scan.py: σ を変えたときの価格とベガ**
+
+![01-03_vol_scan](../../figures/01-03_vol_scan.png)
+
 ## 実行方法
 リポジトリのルートで実行する。
 
