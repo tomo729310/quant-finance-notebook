@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# ツール
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# スクリプトが出力する図（再生成できるため管理しない）
+figures/
